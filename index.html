@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어서오세요 울산 중구의 숲!</title>
-<meta name="claude:search" content="신규 임기제 공무원을 위한 직원 첫걸음 매뉴얼 웹페이지입니다. 첫날·첫주·첫달 체크리스트에 체크하며 진행률을 보고, 검색창이나 메뉴로 업무시스템·복무·보수·임기제 계약 안내와 연락처, FAQ를 찾아 읽고, Q&A 게시판에 질문과 답변을 남깁니다. 숲속 오솔길의 소녀와 하얀 토끼가 안내하는 파스텔 톤의 아기자기한 게임풍 화면이며 야간 모드를 지원합니다. 온보딩 가이드, 신규자 안내서, 직원 핸드북과 비슷합니다.">
+<meta name="claude:search" content="신규 임기제 공무원을 위한 직원 첫걸음 매뉴얼 웹페이지입니다. 첫날·첫주·첫달 체크리스트에 체크하며 진행률을 보고, 검색창이나 메뉴로 업무시스템·복무·보수·임기제 계약 안내와 연락처, FAQ를 찾아 읽습니다. 숲속 오솔길의 소녀와 하얀 토끼가 안내하는 파스텔 톤의 아기자기한 게임풍 화면이며 야간 모드를 지원합니다. 온보딩 가이드, 신규자 안내서, 직원 핸드북과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -62,15 +62,12 @@ a{color:inherit}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn,button{border:0;border-radius:999px;min-height:46px;padding:10px 20px;font-size:17px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:var(--forest);color:light-dark(#fff,#10261a);box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .btn.y{background:var(--yellow);color:#4a3a10}
-.btn.p,button.p{background:var(--pink);color:#4a1f2c}
 button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
 button:active,.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 
 /* sections */
 .sec h2{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.chip{font-family:"Gowun Dodum",sans-serif;font-size:13px;background:var(--yellow);color:#4a3a10;border-radius:999px;padding:3px 10px;vertical-align:middle;white-space:nowrap}
-.chip.pk{background:var(--pink);color:#4a1f2c}
 .sub{color:var(--soft);margin-bottom:22px}
 .card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:0 6px 0 rgba(60,80,30,.12)}
 .grid{display:grid;gap:18px}
@@ -113,7 +110,7 @@ ol.steps li{margin:4px 0}
 .rows b{font-family:Jua,sans-serif;font-weight:400;color:var(--forest)}
 
 /* term steps */
-.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s;position:relative}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;position:relative}
 .road .st{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;position:relative}
 .road .st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#4a1f2c;font-family:Jua,sans-serif;font-size:20px;margin-bottom:8px}
 .road .st:nth-child(odd)::before{background:var(--yellow);color:#4a3a10}
@@ -138,34 +135,9 @@ summary::before{content:"Q";flex:none;width:30px;height:30px;border-radius:50%;d
 details[open] summary::before{background:var(--pink);color:#4a1f2c}
 details>div{padding:0 0 14px 40px}
 
-/* qa */
-.qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;align-items:start}
-@media(max-width:900px){.qa{grid-template-columns:minmax(0,1fr)}}
-label.f{display:block;font-family:Jua,sans-serif;margin:12px 0 4px}
-input[type=text],input[type=search],textarea,select{width:100%;font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:light-dark(#fff,#1f1f17);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
-textarea{min-height:110px;resize:vertical}
-.warn{background:light-dark(#ffe3ea,#4a2530);border-radius:14px;padding:10px 14px;font-size:14.5px;margin:12px 0}
-.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
-@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input{grid-column:1/-1}}
-.q{background:var(--card);border:3px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
-.q>button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 18px;cursor:pointer}
-.q>button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
-.q .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft)}
-.q .tt{font-family:Jua,sans-serif;font-size:19px;margin:4px 0 0;color:var(--ink)}
-.st-w{background:var(--yellow);color:#4a3a10;border-radius:999px;padding:2px 10px;font-size:13px}
-.st-d{background:var(--forest);color:light-dark(#fff,#10261a);border-radius:999px;padding:2px 10px;font-size:13px}
+input[type=search]{width:100%;font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:light-dark(#fff,#1f1f17);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
 .cat{border:2px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13px}
-.q .body{padding:0 18px 16px;border-top:2px dotted var(--line)}
-.q .body>p{white-space:pre-wrap;margin-top:12px}
-.ans{background:var(--card2);border-radius:16px;padding:10px 14px;margin:10px 0}
-.ans p{white-space:pre-wrap;margin:0}
-.ans small{color:var(--soft)}
-.af{display:grid;gap:8px;margin-top:10px}
-.af .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.empty{text-align:center;padding:30px 16px;color:var(--soft)}
-.empty svg{width:120px;height:auto;display:block;margin:0 auto 8px}
 .status{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:8px}
-.del{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6px}
 
 /* search */
 .sbar{background:var(--card);border-bottom:3px solid var(--line)}
@@ -199,10 +171,10 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 </head>
 <body>
 
-<div class="notice">시제품입니다 — 화면 구성과 Q&amp;A 게시판 동작 확인용이며, 본문 일부는 작성 예정이고 규정 내용은 관련 규정 확인이 필요합니다.</div>
+<div class="notice">시제품입니다 — 화면 구성 확인용이며, 본문 일부는 작성 예정이고 규정 내용은 관련 규정 확인이 필요합니다.</div>
 
 <nav class="nav" aria-label="주요 메뉴"><div class="scroll">
-<a class="home" href="#top">처음</a><a href="#checklist">체크리스트</a><a href="#systems">업무시스템</a><a href="#duty">복무·보수</a><a href="#term">임기제 안내</a><a href="#welfare">직원복지</a><a href="#contacts">연락처</a><a href="#faq">FAQ</a><a href="#qa">Q&amp;A 게시판</a>
+<a class="home" href="#top">처음</a><a href="#checklist">체크리스트</a><a href="#systems">업무시스템</a><a href="#duty">복무·보수</a><a href="#term">임기제 안내</a><a href="#welfare">직원복지</a><a href="#contacts">연락처</a><a href="#faq">FAQ</a>
 </div></nav>
 
 <div id="top">
@@ -220,7 +192,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <h1>어서오세요<br>울산 중구의 숲!</h1>
 <p class="lead">임기제로 새로 오신 것을 환영해요. 업무시스템, 복무·보수, 계약까지 — 임용 당일부터 언제든 열어보는 첫걸음 매뉴얼이에요.</p>
 <div class="bub"><b>하나</b> 처음엔 누구나 낯설어요. 오늘 할 일부터 하나씩 체크해 볼까요? <b>토리</b>도 옆에서 같이 갈게요!</div>
-<div class="btns"><a class="btn" href="#checklist">오늘 할 일 보기</a><a class="btn y" href="#qa">질문 남기기</a></div>
+<div class="btns"><a class="btn" href="#checklist">오늘 할 일 보기</a><a class="btn y" href="#contacts">문의처 보기</a></div>
 </div>
 <svg viewBox="0 0 640 470" role="img" aria-label="숲 오솔길에서 꽃장식을 한 양갈래 머리 소녀가 손을 흔들고, 옆에 하얀 토끼가 앉아 있으며, '중구청' 방향을 가리키는 나무 표지판이 서 있는 그림">
 <defs>
@@ -364,13 +336,12 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <!-- 4. term -->
 <section class="band sec alt" id="term"><div class="wrap">
 <h2>임기제, 이렇게 흘러가요</h2>
-<p class="sub">근무기간 확인부터 퇴직까지 다섯 단계예요. 내 계약서의 날짜를 꼭 달력에 적어 두세요.</p>
+<p class="sub">근무기간 확인부터 계약 연장까지 네 단계예요. 내 계약서의 날짜를 꼭 달력에 적어 두세요.</p>
 <div class="road">
 <div class="st"><h3>근무기간 확인</h3><p>임용장·계약서의 근무 시작일과 만료일을 확인해요.</p></div>
 <div class="st"><h3>성과계약</h3><p>해당자는 부서장과 연간 성과목표·지표를 정해 계약서를 작성해요.</p></div>
 <div class="st"><h3>성과평가</h3><p>성과계약 기준으로 평가하고, 결과는 연봉·연장 심사에 반영돼요.</p></div>
 <div class="st"><h3>계약 연장</h3><p>만료 전 연장 절차가 진행돼요. 연장 가능 기간은 임용 조건에 따라요.</p></div>
-<div class="st"><h3>퇴직 절차</h3><p>만료 또는 퇴직 시 업무 인계, 사무용품 반납, 퇴직 서류를 챙겨요.</p></div>
 </div>
 <div class="grid g3" style="margin-top:18px">
 <div class="card"><h3>임기제 유형</h3><ul class="dot"><li>일반임기제</li><li>시간선택제임기제 — 주당 근무시간을 정해 근무</li><li>한시임기제 — 휴직 대체 등 한시 업무</li></ul></div>
@@ -406,7 +377,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <!-- 7. faq -->
 <section class="band sec" id="faq"><div class="wrap">
 <h2>자주 묻는 질문</h2>
-<p class="sub">Q&amp;A 게시판에서 자주 나온 질문은 여기로 옮겨 정리해요.</p>
+<p class="sub">자주 묻는 질문을 모았어요.</p>
 <div class="grid g2">
 <div>
 <details><summary>계정이 아직 안 나왔는데 어떻게 하나요?</summary><div>정보통신 담당에게 발급 진행 상황을 문의하세요. 그동안은 부서 선배와 함께 화면을 보며 익혀 두면 좋아요.</div></details>
@@ -422,41 +393,11 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <p class="more">답을 못 찾으셨나요? <a href="#contacts">분야별 문의처 보기</a></p>
 </div></section>
 
-<!-- 8. Q&A -->
-<section class="band sec alt" id="qa"><div class="wrap">
-<h2>Q&amp;A 게시판 <span class="chip pk">직원끼리 묻고 답해요</span></h2>
-<p class="sub">이 페이지를 공유받은 직원은 모두 볼 수 있어요. 글쓰기는 ‘보기’보다 높은 권한이 있어야 해요.</p>
-<div class="qa">
-<form class="card" id="qform" autocomplete="off">
-<h3>질문 남기기</h3>
-<label class="f" for="qcat">분류</label>
-<select id="qcat"></select>
-<label class="f" for="qtitle">제목</label>
-<input type="text" id="qtitle" maxlength="80" required placeholder="예: 연가 신청은 어디서 하나요?">
-<label class="f" for="qbody">내용</label>
-<textarea id="qbody" maxlength="2000" required placeholder="궁금한 점을 자세히 적어 주세요."></textarea>
-<label class="f" for="qname">이름 또는 별명 <span style="font-family:'Gowun Dodum';font-size:14px;color:var(--soft)">(선택)</span></label>
-<input type="text" id="qname" maxlength="20" placeholder="비워두면 ‘익명’">
-<div class="warn"><b>개인정보는 적지 마세요.</b> 주민등록번호, 연락처, 계좌번호, 건강 정보 등은 게시판에 쓰지 않아요. 이름을 비워도 작성 시각으로 작성자를 짐작할 수 있다는 점도 기억해 주세요.</div>
-<button type="submit" class="p" id="qsubmit">질문 올리기</button>
-<div class="status" id="qstatus" role="status"></div>
-</form>
-<div>
-<div class="tools">
-<input type="search" id="qsearch" placeholder="제목·내용 검색" aria-label="검색">
-<select id="fcat" aria-label="분류 필터"></select>
-<select id="fstate" aria-label="답변 상태 필터"><option value="">전체 상태</option><option value="w">답변 대기</option><option value="d">답변 완료</option></select>
-</div>
-<div class="status" id="lstatus" role="status">게시판을 불러오는 중…</div>
-<div id="qlist"></div>
-</div>
-</div>
-</div></section>
 </main>
 
 <footer class="band"><div class="wrap grid g2">
 <div><h3>이 매뉴얼은</h3><p>울산 중구청 신규 임기제 공무원 적응 지원용 시제품입니다. 갱신 담당: 임기제 채용 담당자 · 협업·검수: 총무과. 규정·연락처가 바뀌면 수시로 고칩니다.</p><p>안내 캐릭터 하나와 토리는 자체 창작이며 이름은 임시입니다.</p></div>
-<div><h3>확인 중인 내용</h3><ol><li>근거 규정 확인</li><li>업무시스템 화면 자료</li><li>연락처 내선번호</li><li>임기제 단계별 일정</li><li>복지 세부 내용</li><li>공개 범위·개인정보 기준</li><li>게시판 답변 담당·관리 방식</li></ol></div>
+<div><h3>확인 중인 내용</h3><ol><li>근거 규정 확인</li><li>업무시스템 화면 자료</li><li>연락처 내선번호</li><li>임기제 단계별 일정</li><li>복지 세부 내용</li><li>공개 범위·개인정보 기준</li></ol></div>
 </div></footer>
 
 <script>
@@ -543,95 +484,8 @@ $('hits').addEventListener('click',e=>{const b=e.target.closest('.hit');if(!b)re
  document.querySelectorAll('.flash').forEach(f=>f.classList.remove('flash'));x.el.classList.add('flash');setTimeout(()=>x.el.classList.remove('flash'),2500);
  if(x.open){const s=x.el.querySelector('summary');s&&s.focus({preventScroll:true})}});
 
-/* ---------- Q&A ---------- */
-const CATS=['업무시스템','복무·근태','보수·수당','계약·평가','직원복지','기타'];
-$('qcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
-$('fcat').innerHTML='<option value="">전체 분류</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
-let db=null,canWrite=true,canMod=false,Q=[],A=[],open=new Set(),loaded=0;
-const fmt=t=>{const d=new Date(t);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
-const mkId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const ansOf=id=>A.filter(a=>a.qid===id).sort((x,y)=>(x.at||0)-(y.at||0));
-const emptySvg='<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="84" rx="34" ry="5" fill="#000" opacity=".1"/><path d="M48 40 Q44 8 52 6 Q58 8 56 40Z" fill="#fff"/><path d="M64 40 Q66 6 74 6 Q80 10 70 42Z" fill="#fff"/><path d="M51 38 Q49 16 53 12 Q55 16 54 38Z M67 38 Q69 14 72 12 Q74 18 69 38Z" fill="#ffc2d2"/><ellipse cx="60" cy="68" rx="26" ry="18" fill="#fff"/><circle cx="60" cy="50" r="18" fill="#fff"/><circle cx="53" cy="49" r="2.6" fill="#3a2a22"/><circle cx="67" cy="49" r="2.6" fill="#3a2a22"/><ellipse cx="60" cy="55" rx="2" ry="1.5" fill="#ff8fab"/></svg>';
-
-function filtered(){
- const s=$('qsearch').value.trim().toLowerCase(),c=$('fcat').value,st=$('fstate').value;
- return Q.filter(q=>{const n=ansOf(q.id).length;
-  if(c&&q.cat!==c)return false;if(st==='w'&&n)return false;if(st==='d'&&!n)return false;
-  if(s&&!((q.title||'')+' '+(q.body||'')).toLowerCase().includes(s))return false;return true})
-  .sort((x,y)=>(y.at||0)-(x.at||0));
-}
-function qHtml(q){
- const as=ansOf(q.id),isOpen=open.has(q.id);
- return `<article class="q" data-id="${esc(q.id)}"><button type="button" aria-expanded="${isOpen}" data-tg>
- <div class="meta">${as.length?'<span class="st-d">답변 완료</span>':'<span class="st-w">답변 대기</span>'}<span class="cat">${esc(q.cat)}</span><span>${esc(q.name||'익명')} · ${fmt(q.at)}</span>${as.length?`<span>답변 ${as.length}</span>`:''}</div>
- <div class="tt">${esc(q.title)}</div></button>
- ${isOpen?`<div class="body"><p>${esc(q.body)}</p>
- ${as.map(a=>`<div class="ans"><small>${esc(a.name||'익명')} · ${fmt(a.at)}</small><p>${esc(a.body)}</p>${canMod?`<button type="button" class="ghost del" data-da="${esc(a.id)}">답변 삭제</button>`:''}</div>`).join('')}
- ${canWrite&&db?`<form class="af" data-af="${esc(q.id)}"><label class="f" for="a-${esc(q.id)}" style="margin:0">답변 달기</label><textarea id="a-${esc(q.id)}" maxlength="2000" required placeholder="개인정보는 적지 마세요."></textarea><div class="r"><input type="text" id="an-${esc(q.id)}" maxlength="20" placeholder="이름 또는 별명 (선택)" aria-label="답변자 이름 또는 별명"><button type="submit">답변 등록</button></div></form>`:''}
- ${canMod?`<button type="button" class="ghost del" data-dq>질문 삭제</button>`:''}</div>`:''}</article>`;
-}
-function render(){
- const list=$('qlist');
- // keep drafts and focus
- const drafts={};list.querySelectorAll('textarea,input').forEach(e=>{if(e.value)drafts[e.id]=e.value});
- const fid=document.activeElement&&list.contains(document.activeElement)?document.activeElement.id:null;
- const rows=filtered();
- if(!db){list.innerHTML=`<div class="card empty">${emptySvg}게시판은 Claude에 로그인한 상태에서 열 수 있어요.</div>`;return}
- if(!Q.length&&loaded){list.innerHTML=`<div class="card empty">${emptySvg}아직 질문이 없어요. 첫 질문을 남겨 주세요!</div>`;return}
- list.innerHTML=rows.length?rows.map(qHtml).join(''):(Q.length?`<div class="card empty">${emptySvg}조건에 맞는 질문이 없어요.</div>`:'');
- for(const [id,v] of Object.entries(drafts)){const e=$(id);if(e)e.value=v}
- if(fid&&$(fid))$(fid).focus();
-}
-['qsearch','fcat','fstate'].forEach(id=>$(id).addEventListener('input',render));
-
-$('qlist').addEventListener('click',async e=>{
- const art=e.target.closest('.q');if(!art)return;const id=art.dataset.id;
- if(e.target.closest('[data-tg]')){open.has(id)?open.delete(id):open.add(id);render();return}
- const da=e.target.closest('[data-da]');
- try{
-  if(da){await db.doc('answers/'+da.dataset.da).delete();return}
-  if(e.target.closest('[data-dq]')){for(const a of ansOf(id))await db.doc('answers/'+a.id).delete();await db.doc('questions/'+id).delete();open.delete(id)}
- }catch(err){$('lstatus').textContent='삭제하지 못했어요. 권한을 확인해 주세요.'}
-});
-$('qlist').addEventListener('submit',async e=>{
- e.preventDefault();const f=e.target.closest('[data-af]');if(!f||!db)return;const qid=f.dataset.af;
- const ta=$('a-'+qid),nm=$('an-'+qid),body=ta.value.trim();if(!body)return;
- const btn=f.querySelector('button');btn.disabled=true;
- try{const id=mkId();await db.doc('answers/'+id).set({qid,body,name:nm.value.trim(),at:Date.now()});ta.value='';nm.value=''}
- catch(err){$('lstatus').textContent=err&&err.code==='invalid_argument'?'답변을 쓸 권한이 없어요. (보기 권한)':'답변을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';if(err&&err.code==='invalid_argument'){canWrite=false;render()}}
- btn.disabled=false;
-});
-$('qform').addEventListener('submit',async e=>{
- e.preventDefault();
- if(!db){$('qstatus').textContent='게시판에 연결되지 않았어요.';return}
- if(!canWrite){$('qstatus').textContent='질문을 쓸 권한이 없어요. (보기 권한)';return}
- const title=$('qtitle').value.trim(),body=$('qbody').value.trim();if(!title||!body)return;
- $('qsubmit').disabled=true;$('qstatus').textContent='올리는 중…';
- try{const id=mkId();await db.doc('questions/'+id).set({cat:$('qcat').value,title,body,name:$('qname').value.trim(),at:Date.now()});
-  $('qtitle').value='';$('qbody').value='';$('qstatus').textContent='질문을 올렸어요. 답변이 달리면 ‘답변 완료’로 바뀌어요.';open.add(id);render()}
- catch(err){if(err&&err.code==='invalid_argument'){canWrite=false;$('qstatus').textContent='질문을 쓸 권한이 없어요. (보기 권한)';lockForm()}else $('qstatus').textContent=err&&err.code==='quota_exceeded'?'게시판 저장 공간이 가득 찼어요. 담당자에게 알려 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
- $('qsubmit').disabled=false;
-});
-function lockForm(){['qcat','qtitle','qbody','qname','qsubmit'].forEach(id=>$(id).disabled=true);$('qstatus').textContent='보기 권한으로는 읽기만 할 수 있어요.'}
-
-addEventListener('claude:export',e=>e.detail.setRows('#qlist',Q.map(q=>({'분류':q.cat||'','제목':q.title||'','내용':q.body||'','작성자':q.name||'익명','작성 시각':fmt(q.at),'상태':ansOf(q.id).length?'답변 완료':'답변 대기','답변':ansOf(q.id).map(a=>(a.name||'익명')+': '+a.body).join(' / ')}))));
-
-render();
-const timer=setTimeout(()=>{if(!loaded)$('lstatus').textContent='게시판에 아직 연결되지 않았어요. 잠시 후 다시 열어 주세요.'},10000);
-(async()=>{
- const use=window.claude&&window.claude.use;
- if(!use){$('lstatus').textContent='이 화면에서는 게시판을 쓸 수 없어요.';lockForm();return}
- try{db=await window.claude.use('db')}catch(e){db=null}
- if(!db){clearTimeout(timer);$('lstatus').textContent='로그인하면 게시판을 볼 수 있어요.';lockForm();render();return}
- try{const u=await window.claude.use('user');if(u){const w=await u.can?.('data.write');if(w===false){canWrite=false;lockForm()}canMod=!!(await u.canEdit?.())}}catch(e){}
- let gotQ=false,gotA=false;
- const ready=m=>{if(gotQ&&gotA&&!m.fromCache){loaded=1;clearTimeout(timer);$('lstatus').textContent=Q.length?`질문 ${Q.length}개`:''}};
- const fail=()=>{clearTimeout(timer);$('lstatus').textContent='게시판을 불러오지 못했어요.'};
- db.collection('questions').onSnapshot(s=>{Q=s.docs.map(d=>({...d.data(),id:d.id}));gotQ=true;ready(s.metadata);render()},fail);
- db.collection('answers').onSnapshot(s=>{A=s.docs.map(d=>({...d.data(),id:d.id}));gotA=true;ready(s.metadata);render()},fail);
-})();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sq,#qcat,#qtitle,#qbody,#qname').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sq').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
