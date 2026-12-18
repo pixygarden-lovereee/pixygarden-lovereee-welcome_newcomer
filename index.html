@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>어서오세요 울산 중구의 숲!</title>
-<meta name="claude:search" content="신규 임기제 공무원을 위한 직원 첫걸음 매뉴얼 웹페이지입니다. 첫날·첫주·첫달 체크리스트에 체크하며 진행률을 보고, 업무시스템·복무·보수·임기제 계약 안내와 연락처, FAQ를 읽고, Q&A 게시판에 질문과 답변을 남깁니다. 숲속 오솔길의 소녀와 하얀 토끼가 안내하는 파스텔 톤의 아기자기한 게임풍 화면이며 야간 모드를 지원합니다. 온보딩 가이드, 신규자 안내서, 직원 핸드북과 비슷합니다.">
+<meta name="claude:search" content="신규 임기제 공무원을 위한 직원 첫걸음 매뉴얼 웹페이지입니다. 첫날·첫주·첫달 체크리스트에 체크하며 진행률을 보고, 검색창이나 메뉴로 업무시스템·복무·보수·임기제 계약 안내와 연락처, FAQ를 찾아 읽고, Q&A 게시판에 질문과 답변을 남깁니다. 숲속 오솔길의 소녀와 하얀 토끼가 안내하는 파스텔 톤의 아기자기한 게임풍 화면이며 야간 모드를 지원합니다. 온보딩 가이드, 신규자 안내서, 직원 핸드북과 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -167,6 +167,27 @@ textarea{min-height:110px;resize:vertical}
 .status{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:8px}
 .del{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6px}
 
+/* search */
+.sbar{background:var(--card);border-bottom:3px solid var(--line)}
+.sbar .in{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px)}
+.sbar form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.sbar input{border-color:var(--forest)}
+.smsg{font-size:15px;margin:8px 0 0;color:var(--soft)}
+.smsg:empty{display:none}
+.smsg a,.more a,.check a{color:var(--forest);font-weight:700}
+.hits{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:min(55vh,420px);overflow-y:auto}
+.hits:empty{display:none}
+button.hit{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px;font:15px/1.5 "Gowun Dodum",sans-serif;color:var(--ink)}
+button.hit:hover{border-color:var(--forest)}
+button.hit:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hit b{font-family:Jua,sans-serif;font-weight:400;font-size:17px}
+.hit .cat{margin-left:6px;vertical-align:middle}
+.hit span.sn{display:block;color:var(--soft)}
+.flash{outline:4px solid var(--pink)!important;outline-offset:4px;border-radius:14px}
+.more{margin-top:14px;font-size:16.5px}
+.clwarn{background:light-dark(#ffe3ea,#4a2530);border-radius:14px;padding:10px 14px;margin:0 0 16px}
+.clwarn[hidden]{display:none}
+
 footer{background:var(--wood2);color:#fff8e6;font-size:14.5px}
 footer h3{color:var(--yellow)}
 footer ol{columns:2 260px;margin:0;padding-left:1.4em}
@@ -184,7 +205,17 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <a class="home" href="#top">처음</a><a href="#checklist">체크리스트</a><a href="#systems">업무시스템</a><a href="#duty">복무·보수</a><a href="#term">임기제 안내</a><a href="#welfare">직원복지</a><a href="#contacts">연락처</a><a href="#faq">FAQ</a><a href="#qa">Q&amp;A 게시판</a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="wrap">
+<div id="top">
+<div class="sbar" role="search"><div class="in">
+<form id="sform" autocomplete="off">
+<input type="search" id="sq" maxlength="40" placeholder="궁금한 단어로 찾기 (예: 연가, 보수, 계정)" aria-label="안내·FAQ·연락처에서 찾기" aria-describedby="smsg">
+<button type="submit">찾기</button>
+</form>
+<p class="smsg" id="smsg" role="status"></p>
+<ul class="hits" id="hits"></ul>
+</div></div>
+
+<header class="band hero"><div class="wrap">
 <div class="txt">
 <h1>어서오세요<br>울산 중구의 숲!</h1>
 <p class="lead">임기제로 새로 오신 것을 환영해요. 업무시스템, 복무·보수, 계약까지 — 임용 당일부터 언제든 열어보는 첫걸음 매뉴얼이에요.</p>
@@ -272,6 +303,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <g fill="#fff" opacity=".14"><circle cx="8" cy="436" r="14"/><circle cx="608" cy="434" r="14"/></g>
 </svg>
 </div></header>
+</div>
 
 <main>
 <!-- 1. checklist -->
@@ -279,6 +311,8 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <h2>첫날 · 첫주 · 첫달 체크리스트</h2>
 <p class="sub">체크한 내용은 이 브라우저에만 저장돼요. 다른 기기에서는 따로 체크해 주세요.</p>
 <div class="prog"><div class="pct" id="pctAll">0%</div><div class="bar" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="100" id="barAll"><i></i></div><button class="ghost" id="resetCl" type="button">처음부터 다시</button></div>
+<p class="clwarn" id="clwarn" role="alert" hidden><b>이 브라우저에서는 체크가 저장되지 않아요.</b> 새로 고치거나 창을 닫으면 체크가 사라집니다. 시크릿(비공개) 창이 아닌 일반 창에서 열거나, 브라우저 설정에서 사이트 데이터 저장을 허용해 주세요.</p>
+<p class="status" id="clstatus" role="status" style="margin:-8px 0 12px"></p>
 <div class="grid g3" id="stages"></div>
 </div></section>
 
@@ -297,7 +331,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <ol class="steps"><li>출퇴근 기록 방법 확인 (부서 안내 따름)</li><li>연가·병가·공가·출장 신청 메뉴 위치 확인</li><li>신청 → 부서장 결재 → 승인 여부 확인</li><li>유연근무 신청은 사전 결재 필요</li></ol>
 <div class="todo">메뉴 위치·절차 화면 자료 작성 예정</div></div>
 </div>
-<p class="check">계정 발급이 늦어지면 연락처의 ‘업무시스템 계정’ 문의처로 연락하세요.</p>
+<p class="check">계정 발급이 늦어지면 <a href="#contacts">연락처의 ‘업무시스템 계정’ 문의처</a>로 연락하세요.</p>
 </div></section>
 
 <!-- 3. duty & pay -->
@@ -362,15 +396,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <h2>누구에게 물어보면 될까요?</h2>
 <p class="sub">분야별 문의처예요. 내선번호는 확인 후 채워 넣을 예정이에요.</p>
 <div class="grid g2">
-<div class="card"><table class="stack"><thead><tr><th>분야</th><th>문의처</th><th>내선</th></tr></thead><tbody>
-<tr><td>임용·계약·연장</td><td>임기제 채용 담당</td><td>확인 중</td></tr>
-<tr><td>복무·근태</td><td>총무과 복무 담당</td><td>확인 중</td></tr>
-<tr><td>보수·수당</td><td>총무과 보수 담당</td><td>확인 중</td></tr>
-<tr><td>성과계약·평가</td><td>총무과 인사 담당</td><td>확인 중</td></tr>
-<tr><td>업무시스템 계정</td><td>정보통신 담당</td><td>확인 중</td></tr>
-<tr><td>직원복지</td><td>총무과 후생복지 담당</td><td>확인 중</td></tr>
-<tr><td>부서 업무</td><td>소속 부서 서무·선배 직원</td><td>부서별</td></tr>
-</tbody></table></div>
+<div class="card"><table class="stack"><thead><tr><th>분야</th><th>문의처</th><th>내선</th></tr></thead><tbody id="ctbody"></tbody></table></div>
 <div class="card"><h3>조직도</h3>
 <div class="org"><div class="n">구청장</div><div class="row"><span>부구청장</span></div><div class="row"><span>실·국</span><span>과</span><span>팀</span></div><div class="row"><span>동 행정복지센터</span></div></div>
 <div class="todo">상세 조직도는 행정포털 조직도 기준으로 작성 예정</div></div>
@@ -393,6 +419,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 <details><summary>계약 연장은 언제 알 수 있나요?</summary><div>만료 전 연장 절차가 안내돼요. 만료일을 달력에 적어 두고 미리 인사 담당과 이야기해 보세요.</div></details>
 </div>
 </div>
+<p class="more">답을 못 찾으셨나요? <a href="#contacts">분야별 문의처 보기</a></p>
 </div></section>
 
 <!-- 8. Q&A -->
@@ -436,7 +463,7 @@ footer ol{columns:2 260px;margin:0;padding-left:1.4em}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return localStorage.getItem(k)===JSON.stringify(v)}catch(e){return false}}};
 
 /* ---------- checklist ---------- */
 const STAGES=[
@@ -451,14 +478,70 @@ function paintCl(){
  for(const g of STAGES){let k=0;for(const [id] of g.items){const on=!!done[id];$(id).checked=on;if(on)k++}a+=k;n+=g.items.length;$('c-'+g.id).textContent=k+'/'+g.items.length;$('m-'+g.id).style.width=(k/g.items.length*100)+'%'}
  const p=Math.round(a/n*100);$('pctAll').textContent=p+'%';$('barAll').firstElementChild.style.width=p+'%';$('barAll').setAttribute('aria-valuenow',p);
 }
-$('stages').addEventListener('change',e=>{if(!e.target.matches('[data-ck]'))return;done[e.target.id]=e.target.checked;if(!e.target.checked)delete done[e.target.id];store.set(CK,done);paintCl()});
-let undoCl=null;
+// 저장이 실제로 되는지 확인하고, 안 되면 경고를 보여 준다
+const saveCl=()=>{const ok=store.set(CK,done);$('clwarn').hidden=ok;return ok};
+(()=>{let ok=false;try{localStorage.setItem('fsm.probe','1');ok=localStorage.getItem('fsm.probe')==='1';localStorage.removeItem('fsm.probe')}catch(e){}$('clwarn').hidden=ok})();
+// 처음부터 다시: 한 번 더 눌러 확인 → 지운 뒤에는 다른 칸을 누를 때까지 되돌리기 가능
+let rs='idle',undoCl=null,rsTimer=0;
+const setRs=(s,label,msg)=>{rs=s;$('resetCl').textContent=label;$('clstatus').textContent=msg||''};
+$('stages').addEventListener('change',e=>{if(!e.target.matches('[data-ck]'))return;done[e.target.id]=e.target.checked;if(!e.target.checked)delete done[e.target.id];saveCl();paintCl();if(rs!=='idle'){clearTimeout(rsTimer);undoCl=null;setRs('idle','처음부터 다시')}});
 $('resetCl').addEventListener('click',()=>{
- if(undoCl){done=undoCl;undoCl=null;store.set(CK,done);paintCl();$('resetCl').textContent='처음부터 다시';return}
- undoCl={...done};done={};store.set(CK,done);paintCl();$('resetCl').textContent='되돌리기';
- setTimeout(()=>{if(undoCl){undoCl=null;$('resetCl').textContent='처음부터 다시'}},8000);
+ clearTimeout(rsTimer);
+ if(rs==='idle'){if(!Object.keys(done).length){setRs('idle','처음부터 다시','지울 체크가 없어요.');return}
+  setRs('confirm','한 번 더 누르면 모두 지워져요','체크 '+Object.keys(done).length+'개가 지워집니다. 그대로 두려면 5초 기다리세요.');
+  rsTimer=setTimeout(()=>setRs('idle','처음부터 다시'),5000);return}
+ if(rs==='confirm'){undoCl={...done};done={};saveCl();paintCl();setRs('undo','되돌리기','모두 지웠어요. 다른 칸을 체크하기 전까지 되돌릴 수 있어요.');return}
+ if(rs==='undo'){done=undoCl;undoCl=null;saveCl();paintCl();setRs('idle','처음부터 다시','되돌렸어요.')}
 });
 paintCl();
+
+/* ---------- contacts (내선번호는 여기 한곳에서 고친다) ---------- */
+const CONTACTS=[
+['임용·계약·연장','임기제 채용 담당','확인 중'],
+['복무·근태','총무과 복무 담당','확인 중'],
+['보수·수당','총무과 보수 담당','확인 중'],
+['성과계약·평가','총무과 인사 담당','확인 중'],
+['업무시스템 계정','정보통신 담당','확인 중'],
+['직원복지','총무과 후생복지 담당','확인 중'],
+['부서 업무','소속 부서 서무·선배 직원','부서별']];
+$('ctbody').innerHTML=CONTACTS.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+
+/* ---------- search: 안내 본문 · FAQ · 연락처 ---------- */
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+const norm=s=>clean(s).toLowerCase().replace(/\s/g,'');
+const IDX=[];
+const add=(sec,title,text,el,open)=>IDX.push({sec,title:clean(title),text:clean(text),el,open,key:norm(title+' '+text),tkey:norm(title)});
+[['systems','업무시스템'],['welfare','직원복지']].forEach(([id,sec])=>document.querySelectorAll('#'+id+' .card').forEach(c=>add(sec,c.querySelector('h3').textContent,c.innerText.replace(c.querySelector('h3').innerText,''),c)));
+document.querySelectorAll('#duty .card').forEach(c=>{const h=c.querySelector('h3').textContent;c.querySelectorAll('.rows>div').forEach(r=>add('복무·보수',h+' · '+r.querySelector('b').textContent,r.querySelector('span').textContent,r))});
+document.querySelectorAll('#term .st,#term .card').forEach(c=>add('임기제 안내',c.querySelector('h3').textContent,c.innerText.replace(c.querySelector('h3').innerText,''),c));
+document.querySelectorAll('#faq details').forEach(d=>add('FAQ',d.querySelector('summary').textContent,d.querySelector('div').textContent,d,true));
+document.querySelectorAll('#ctbody tr').forEach((tr,i)=>add('연락처',CONTACTS[i][0],'문의처 '+CONTACTS[i][1]+' · 내선 '+CONTACTS[i][2],tr));
+let HITS=[];
+const snip=(t,w)=>{const i=t.toLowerCase().indexOf(w.toLowerCase());if(i<0)return t.length>70?t.slice(0,70)+'…':t;const s=Math.max(0,i-24);return (s?'…':'')+t.slice(s,s+70)+(s+70<t.length?'…':'')};
+function runSearch(showEmpty){
+ const q=clean($('sq').value),hits=$('hits'),msg=$('smsg');hits.textContent='';msg.textContent='';HITS=[];
+ if(!q){if(showEmpty)msg.textContent='찾을 단어를 넣어 주세요. 예: 연가, 보수, 계정';return}
+ const terms=q.toLowerCase().split(' ').map(norm).filter(Boolean);
+ HITS=IDX.filter(x=>terms.every(t=>x.key.includes(t))).sort((a,b)=>terms.filter(t=>b.tkey.includes(t)).length-terms.filter(t=>a.tkey.includes(t)).length);
+ if(!HITS.length){
+  msg.append('‘'+q+'’에 맞는 안내가 없어요. 다른 단어로 찾아보거나 ');
+  const a=document.createElement('a');a.href='#contacts';a.textContent='분야별 문의처에 물어보세요';msg.append(a,'.');return}
+ msg.textContent='‘'+q+'’ 찾은 결과 '+HITS.length+'개 · 누르면 그 위치로 이동해요';
+ HITS.forEach((x,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='hit';b.dataset.i=i;
+  const t=document.createElement('b');t.textContent=x.title;const c=document.createElement('span');c.className='cat';c.textContent=x.sec;
+  const s=document.createElement('span');s.className='sn';s.textContent=snip(x.text,q.split(' ')[0]);
+  b.append(t,c,s);li.append(b);hits.append(li)});
+}
+let sT=0;
+$('sq').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(()=>runSearch(false),150)});
+$('sq').addEventListener('keydown',e=>{if(e.key==='Escape'){$('sq').value='';runSearch(false)}});
+$('sform').addEventListener('submit',e=>{e.preventDefault();clearTimeout(sT);runSearch(true);if(!clean($('sq').value))$('sq').focus()});
+$('hits').addEventListener('click',e=>{const b=e.target.closest('.hit');if(!b)return;const x=HITS[b.dataset.i];if(!x)return;
+ if(x.open)x.el.open=true;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ x.el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+ document.querySelectorAll('.flash').forEach(f=>f.classList.remove('flash'));x.el.classList.add('flash');setTimeout(()=>x.el.classList.remove('flash'),2500);
+ if(x.open){const s=x.el.querySelector('summary');s&&s.focus({preventScroll:true})}});
 
 /* ---------- Q&A ---------- */
 const CATS=['업무시스템','복무·근태','보수·수당','계약·평가','직원복지','기타'];
@@ -549,6 +632,6 @@ const timer=setTimeout(()=>{if(!loaded)$('lstatus').textContent='게시판에 �
 })();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#qcat,#qtitle,#qbody,#qname').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sq,#qcat,#qtitle,#qbody,#qname').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
