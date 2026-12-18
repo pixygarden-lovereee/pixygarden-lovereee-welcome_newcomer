@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어서오세요 울산 중구의 숲!</title>
+<meta name="claude:search" content="신규 임기제 공무원을 위한 직원 첫걸음 매뉴얼 웹페이지입니다. 첫날·첫주·첫달 체크리스트에 체크하며 진행률을 보고, 업무시스템·복무·보수·임기제 계약 안내와 연락처, FAQ를 읽고, Q&A 게시판에 질문과 답변을 남깁니다. 숲속 오솔길의 소녀와 하얀 토끼가 안내하는 파스텔 톤의 아기자기한 게임풍 화면이며 야간 모드를 지원합니다. 온보딩 가이드, 신규자 안내서, 직원 핸드북과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#b9e08f,#16301f);
+--bg2:light-dark(#8fca6a,#10261a);
+--dot:light-dark(#a8d67e,#1d3a27);
+--card:light-dark(#fff8e6,#2a2a20);
+--card2:light-dark(#fdeec8,#34331f);
+--ink:light-dark(#2d3a1f,#f1ead2);
+--soft:light-dark(#5d6b48,#c3bc9e);
+--line:light-dark(#e7d8ae,#4a4630);
+--wood:light-dark(#9a6a3c,#5a3d22);
+--wood2:light-dark(#7d532c,#45301b);
+--yellow:#ffd65a;--pink:#ff9cb8;
+--forest:light-dark(#3f7d3a,#8fd47e);
+--sky1:light-dark(#d8f2ff,#1b2a4a);--sky2:light-dark(#fff3c9,#34406a);
+--hillA:light-dark(#c4ea9b,#244a30);--hillB:light-dark(#9fd776,#1d3d27);--hillC:light-dark(#72b955,#163220);
+--tree:light-dark(#4f9a45,#2d6b39);--tree2:light-dark(#3b8137,#235a2e);
+--path:light-dark(#f3dcab,#6b5a3c);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2.5px,transparent 3px) 0 0/26px 26px;color:var(--ink);font:16.5px/1.65 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.jua,button,.nav a{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 14px}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0}
+h3{font-size:21px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 10px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.scroll{overflow-x:auto}
+
+/* notice + nav */
+.notice{background:var(--yellow);color:#4a3a10;font-size:14px;text-align:center;padding:7px 16px}
+.nav{position:sticky;top:0;z-index:20;background:var(--wood);border-bottom:4px solid var(--wood2);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(4vw,12px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+.nav a{flex:none;color:#fff8e6;text-decoration:none;font-size:17px;padding:9px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.18)}
+.nav a.home{background:var(--yellow);color:#4a3a10}
+
+/* hero */
+.hero{background:linear-gradient(var(--sky1),var(--sky2));padding-top:0;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:end}
+.hero .txt{padding:clamp(28px,5vw,64px) 0}
+.hero svg{display:block;width:100%;height:auto;border-radius:36px 36px 0 0}
+.lead{font-size:18px;max-width:34em}
+.bub{position:relative;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 18px;margin:16px 0 0;max-width:30em}
+.bub::after{content:"";position:absolute;right:38px;bottom:-14px;width:22px;height:22px;background:var(--card);border-right:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg)}
+.bub b{font-family:Jua,sans-serif;font-weight:400;color:var(--forest)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn,button{border:0;border-radius:999px;min-height:46px;padding:10px 20px;font-size:17px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;background:var(--forest);color:light-dark(#fff,#10261a);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.btn.y{background:var(--yellow);color:#4a3a10}
+.btn.p,button.p{background:var(--pink);color:#4a1f2c}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+button:active,.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* sections */
+.sec h2{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.chip{font-family:"Gowun Dodum",sans-serif;font-size:13px;background:var(--yellow);color:#4a3a10;border-radius:999px;padding:3px 10px;vertical-align:middle;white-space:nowrap}
+.chip.pk{background:var(--pink);color:#4a1f2c}
+.sub{color:var(--soft);margin-bottom:22px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:0 6px 0 rgba(60,80,30,.12)}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.alt{background:var(--bg2) radial-gradient(var(--dot) 2.5px,transparent 3px) 0 0/26px 26px}
+.check{color:var(--soft);font-size:14px;margin-top:8px}
+.check::before{content:"※ "}
+ul.dot{margin:0;padding-left:1.1em}
+ul.dot li{margin:3px 0}
+ol.steps{margin:6px 0 0;padding-left:1.3em}
+ol.steps li{margin:4px 0}
+.ico{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-family:Jua,sans-serif;font-size:22px;background:var(--yellow);color:#4a3a10;flex:none}
+.ico.pk{background:var(--pink);color:#4a1f2c}.ico.gr{background:var(--forest);color:light-dark(#fff,#10261a)}
+.ch{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.ch h3{margin:0}
+.todo{border:2px dashed var(--line);border-radius:14px;padding:10px 14px;color:var(--soft);font-size:15px;margin-top:10px}
+
+/* checklist */
+.prog{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.bar{flex:1 1 220px;height:22px;background:var(--card);border:3px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--yellow) 0 12px,#ffc93a 12px 24px);transition:width .4s}
+.pct{font-family:Jua,sans-serif;font-size:28px}
+.stage h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stage h3 small{font-family:"Gowun Dodum",sans-serif;font-size:14px;color:var(--soft)}
+.mini{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.mini i{display:block;height:100%;width:0;background:var(--forest);transition:width .4s}
+.cl{list-style:none;margin:0;padding:0}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-radius:12px;cursor:pointer;min-height:44px}
+.cl label:hover{background:var(--card2)}
+.cl input{appearance:none;flex:none;width:26px;height:26px;border:3px solid var(--forest);border-radius:9px;margin:0;display:grid;place-items:center;background:var(--card);cursor:pointer}
+.cl input:checked{background:var(--forest)}
+.cl input:checked::after{content:"";width:7px;height:12px;border:solid light-dark(#fff,#10261a);border-width:0 3px 3px 0;transform:translate(0,-2px) rotate(45deg)}
+.cl input:checked+span{color:var(--soft);text-decoration:line-through}
+
+/* rows: duty table */
+.rows{display:grid;gap:0}
+.rows div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:2px dotted var(--line)}
+.rows div:first-child{border-top:0}
+.rows b{font-family:Jua,sans-serif;font-weight:400;color:var(--forest)}
+
+/* term steps */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s;position:relative}
+.road .st{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;position:relative}
+.road .st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#4a1f2c;font-family:Jua,sans-serif;font-size:20px;margin-bottom:8px}
+.road .st:nth-child(odd)::before{background:var(--yellow);color:#4a3a10}
+.road .st h3{font-size:19px}
+.road .st p{font-size:15px}
+@media(max-width:900px){.road{grid-template-columns:minmax(0,1fr)}.road .st{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px}.road .st::before{grid-row:span 3}}
+
+/* contacts */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:2px dotted var(--line);vertical-align:top}
+th{font-family:Jua,sans-serif;font-weight:400;color:var(--forest)}
+.org{display:flex;flex-direction:column;align-items:center;gap:10px}
+.org .n{background:var(--wood);color:#fff8e6;border-radius:14px;padding:8px 16px;font-family:Jua,sans-serif}
+.org .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.org .row span{background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
+
+/* faq */
+details{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:Jua,sans-serif;font-size:19px;padding:10px 0;list-style:none;display:flex;gap:10px;align-items:center;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#4a3a10}
+details[open] summary::before{background:var(--pink);color:#4a1f2c}
+details>div{padding:0 0 14px 40px}
+
+/* qa */
+.qa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:900px){.qa{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-family:Jua,sans-serif;margin:12px 0 4px}
+input[type=text],input[type=search],textarea,select{width:100%;font:16px "Gowun Dodum",sans-serif;color:var(--ink);background:light-dark(#fff,#1f1f17);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.warn{background:light-dark(#ffe3ea,#4a2530);border-radius:14px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input{grid-column:1/-1}}
+.q{background:var(--card);border:3px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
+.q>button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 18px;cursor:pointer}
+.q>button:focus-visible{outline:3px solid var(--pink);outline-offset:-3px}
+.q .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--soft)}
+.q .tt{font-family:Jua,sans-serif;font-size:19px;margin:4px 0 0;color:var(--ink)}
+.st-w{background:var(--yellow);color:#4a3a10;border-radius:999px;padding:2px 10px;font-size:13px}
+.st-d{background:var(--forest);color:light-dark(#fff,#10261a);border-radius:999px;padding:2px 10px;font-size:13px}
+.cat{border:2px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13px}
+.q .body{padding:0 18px 16px;border-top:2px dotted var(--line)}
+.q .body>p{white-space:pre-wrap;margin-top:12px}
+.ans{background:var(--card2);border-radius:16px;padding:10px 14px;margin:10px 0}
+.ans p{white-space:pre-wrap;margin:0}
+.ans small{color:var(--soft)}
+.af{display:grid;gap:8px;margin-top:10px}
+.af .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.empty{text-align:center;padding:30px 16px;color:var(--soft)}
+.empty svg{width:120px;height:auto;display:block;margin:0 auto 8px}
+.status{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:8px}
+.del{font-size:14px;min-height:36px;padding:4px 12px;margin-top:6px}
+
+footer{background:var(--wood2);color:#fff8e6;font-size:14.5px}
+footer h3{color:var(--yellow)}
+footer ol{columns:2 260px;margin:0;padding-left:1.4em}
+
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.bub::after{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px dotted var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--forest);font-family:Jua,sans-serif}.stack td:empty{display:none}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="notice">시제품입니다 — 화면 구성과 Q&amp;A 게시판 동작 확인용이며, 본문 일부는 작성 예정이고 규정 내용은 관련 규정 확인이 필요합니다.</div>
+
+<nav class="nav" aria-label="주요 메뉴"><div class="scroll">
+<a class="home" href="#top">처음</a><a href="#checklist">체크리스트</a><a href="#systems">업무시스템</a><a href="#duty">복무·보수</a><a href="#term">임기제 안내</a><a href="#welfare">직원복지</a><a href="#contacts">연락처</a><a href="#faq">FAQ</a><a href="#qa">Q&amp;A 게시판</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div class="txt">
+<h1>어서오세요<br>울산 중구의 숲!</h1>
+<p class="lead">임기제로 새로 오신 것을 환영해요. 업무시스템, 복무·보수, 계약까지 — 임용 당일부터 언제든 열어보는 첫걸음 매뉴얼이에요.</p>
+<div class="bub"><b>하나</b> 처음엔 누구나 낯설어요. 오늘 할 일부터 하나씩 체크해 볼까요? <b>토리</b>도 옆에서 같이 갈게요!</div>
+<div class="btns"><a class="btn" href="#checklist">오늘 할 일 보기</a><a class="btn y" href="#qa">질문 남기기</a></div>
+</div>
+<svg viewBox="0 0 640 470" role="img" aria-label="숲 오솔길에서 꽃장식을 한 양갈래 머리 소녀가 손을 흔들고, 옆에 하얀 토끼가 앉아 있으며, '중구청' 방향을 가리키는 나무 표지판이 서 있는 그림">
+<defs>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c4"/><stop offset="1" stop-color="#ffe17a"/></linearGradient>
+<linearGradient id="pth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--path)" stop-opacity=".6"/><stop offset="1" stop-color="var(--path)"/></linearGradient>
+<clipPath id="girlBody"><path d="M300 300 Q290 360 270 392 L374 392 Q354 360 344 300 Z"/></clipPath>
+</defs>
+<circle cx="520" cy="90" r="46" fill="url(#sun)" opacity=".85"/>
+<path d="M0 230 Q120 160 250 210 T520 190 T640 200 V470 H0Z" fill="var(--hillA)"/>
+<g fill="var(--tree)" opacity=".55"><circle cx="70" cy="200" r="34"/><circle cx="118" cy="188" r="28"/><circle cx="560" cy="178" r="32"/><circle cx="604" cy="192" r="26"/></g>
+<path d="M0 290 Q160 230 320 270 T640 255 V470 H0Z" fill="var(--hillB)"/>
+<!-- far trees -->
+<g><rect x="36" y="232" width="14" height="70" rx="5" fill="var(--wood)"/><circle cx="43" cy="222" r="40" fill="var(--tree)"/><circle cx="58" cy="206" r="26" fill="var(--tree2)" opacity=".5"/>
+<rect x="566" y="222" width="14" height="74" rx="5" fill="var(--wood)"/><circle cx="573" cy="210" r="44" fill="var(--tree)"/><circle cx="555" cy="194" r="24" fill="#fff" opacity=".12"/></g>
+<path d="M0 340 Q200 300 330 330 T640 320 V470 H0Z" fill="var(--hillC)"/>
+<!-- path -->
+<path d="M300 330 Q340 330 360 340 Q420 380 470 470 H170 Q240 390 280 345 Q288 332 300 330Z" fill="url(#pth)"/>
+<g fill="#fff" opacity=".5"><ellipse cx="320" cy="370" rx="12" ry="5"/><ellipse cx="290" cy="420" rx="16" ry="6"/><ellipse cx="380" cy="440" rx="14" ry="5"/></g>
+<!-- flowers -->
+<g><circle cx="120" cy="400" r="7" fill="var(--pink)"/><circle cx="120" cy="400" r="3" fill="var(--yellow)"/><circle cx="160" cy="430" r="6" fill="var(--yellow)"/><circle cx="520" cy="410" r="7" fill="var(--pink)"/><circle cx="520" cy="410" r="3" fill="var(--yellow)"/><circle cx="560" cy="440" r="6" fill="#fff"/><circle cx="90" cy="445" r="6" fill="#fff"/></g>
+<!-- sign -->
+<g><rect x="470" y="268" width="14" height="120" rx="4" fill="var(--wood2)"/>
+<path d="M418 262 H548 L572 286 L548 310 H418 Q410 310 410 302 V270 Q410 262 418 262Z" fill="var(--wood)"/>
+<path d="M418 262 H548 L558 272 H412 Q412 262 418 262Z" fill="#fff" opacity=".18"/>
+<text x="484" y="295" text-anchor="middle" font-family="Jua,sans-serif" font-size="22" fill="#fff8e6">중구청 →</text>
+<ellipse cx="477" cy="390" rx="26" ry="6" fill="#000" opacity=".12"/></g>
+<!-- girl -->
+<g>
+<ellipse cx="322" cy="394" rx="56" ry="10" fill="#000" opacity=".13"/>
+<!-- legs -->
+<rect x="303" y="380" width="12" height="16" rx="5" fill="#ffe0c8"/><rect x="329" y="380" width="12" height="16" rx="5" fill="#ffe0c8"/>
+<ellipse cx="308" cy="396" rx="11" ry="6" fill="#c25b72"/><ellipse cx="336" cy="396" rx="11" ry="6" fill="#c25b72"/>
+<!-- dress -->
+<path d="M300 300 Q290 360 270 392 L374 392 Q354 360 344 300 Z" fill="#ffb6c9"/>
+<g clip-path="url(#girlBody)"><rect x="330" y="296" width="60" height="100" fill="#e98aa6" opacity=".55"/><path d="M270 380 H380" stroke="#fff" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/></g>
+<rect x="300" y="300" width="44" height="12" rx="4" fill="#fff8e6"/>
+<!-- arms -->
+<path d="M302 312 Q284 340 290 356" stroke="#ffe0c8" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M342 310 Q368 290 378 254" stroke="#ffe0c8" stroke-width="11" stroke-linecap="round" fill="none"/>
+<circle cx="380" cy="248" r="10" fill="#ffe0c8"/>
+<path d="M394 232 q8 6 4 16 M400 252 q6 6 0 14" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+<!-- pigtails -->
+<path d="M282 250 Q256 268 262 306 Q268 318 278 304 Q276 278 292 264Z" fill="#7a4a2a"/>
+<path d="M362 250 Q388 268 382 306 Q376 318 366 304 Q368 278 352 264Z" fill="#7a4a2a"/>
+<circle cx="290" cy="256" r="6" fill="var(--yellow)"/><circle cx="354" cy="256" r="6" fill="var(--yellow)"/>
+<!-- head -->
+<rect x="314" y="284" width="16" height="16" fill="#ffe0c8"/>
+<circle cx="322" cy="252" r="38" fill="#ffe0c8"/>
+<path d="M284 252 Q284 210 322 210 Q360 210 360 252 Q350 230 334 232 Q322 244 300 240 Q290 244 284 252Z" fill="#8a5632"/>
+<path d="M300 224 Q322 212 344 222" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>
+<ellipse cx="308" cy="258" rx="4" ry="6" fill="#3a2a22"/><ellipse cx="336" cy="258" rx="4" ry="6" fill="#3a2a22"/>
+<circle cx="309.5" cy="255.5" r="1.6" fill="#fff"/><circle cx="337.5" cy="255.5" r="1.6" fill="#fff"/>
+<ellipse cx="298" cy="270" rx="7" ry="4" fill="#ff9cb8" opacity=".7"/><ellipse cx="346" cy="270" rx="7" ry="4" fill="#ff9cb8" opacity=".7"/>
+<path d="M314 272 Q322 280 330 272" stroke="#c25b72" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- flower crown -->
+<g><circle cx="296" cy="226" r="7" fill="var(--pink)"/><circle cx="296" cy="226" r="3" fill="var(--yellow)"/>
+<circle cx="310" cy="217" r="6" fill="#fff"/><circle cx="310" cy="217" r="2.5" fill="var(--yellow)"/>
+<circle cx="325" cy="214" r="7" fill="var(--yellow)"/><circle cx="325" cy="214" r="3" fill="#ff8a3d"/>
+<circle cx="340" cy="218" r="6" fill="var(--pink)"/><circle cx="340" cy="218" r="2.5" fill="#fff"/>
+<circle cx="352" cy="228" r="5" fill="#fff"/><path d="M302 222 l4 -6 M332 213 l5 -5" stroke="var(--forest)" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+<!-- rabbit -->
+<g>
+<ellipse cx="228" cy="396" rx="40" ry="8" fill="#000" opacity=".13"/>
+<path d="M204 300 Q196 252 208 246 Q220 248 218 300Z" fill="#fff"/><path d="M207 296 Q202 262 209 256 Q214 260 213 296Z" fill="#ffc2d2"/>
+<path d="M226 300 Q228 250 242 248 Q252 254 236 302Z" fill="#fff"/><path d="M230 298 Q233 262 240 258 Q244 264 234 298Z" fill="#ffc2d2"/>
+<ellipse cx="228" cy="366" rx="36" ry="30" fill="#fff"/>
+<ellipse cx="240" cy="376" rx="22" ry="18" fill="#e9eef5"/>
+<circle cx="262" cy="380" r="9" fill="#fff"/>
+<circle cx="222" cy="322" r="28" fill="#fff"/>
+<path d="M200 330 Q222 352 248 330 Q240 348 222 350 Q206 348 200 330Z" fill="#e9eef5"/>
+<circle cx="212" cy="320" r="4" fill="#3a2a22"/><circle cx="232" cy="320" r="4" fill="#3a2a22"/>
+<circle cx="213" cy="318.5" r="1.3" fill="#fff"/><circle cx="233" cy="318.5" r="1.3" fill="#fff"/>
+<ellipse cx="222" cy="329" rx="3" ry="2.2" fill="#ff8fab"/>
+<ellipse cx="204" cy="330" rx="5" ry="3" fill="#ffb6c9" opacity=".8"/><ellipse cx="240" cy="330" rx="5" ry="3" fill="#ffb6c9" opacity=".8"/>
+<ellipse cx="214" cy="394" rx="10" ry="5" fill="#fff"/><ellipse cx="242" cy="394" rx="10" ry="5" fill="#fff"/>
+</g>
+<!-- bush front -->
+<g fill="var(--tree2)"><circle cx="20" cy="452" r="40"/><circle cx="70" cy="468" r="34"/><circle cx="620" cy="452" r="42"/><circle cx="580" cy="472" r="30"/></g>
+<g fill="#fff" opacity=".14"><circle cx="8" cy="436" r="14"/><circle cx="608" cy="434" r="14"/></g>
+</svg>
+</div></header>
+
+<main>
+<!-- 1. checklist -->
+<section class="band sec" id="checklist"><div class="wrap">
+<h2>첫날 · 첫주 · 첫달 체크리스트</h2>
+<p class="sub">체크한 내용은 이 브라우저에만 저장돼요. 다른 기기에서는 따로 체크해 주세요.</p>
+<div class="prog"><div class="pct" id="pctAll">0%</div><div class="bar" role="progressbar" aria-label="전체 진행률" aria-valuemin="0" aria-valuemax="100" id="barAll"><i></i></div><button class="ghost" id="resetCl" type="button">처음부터 다시</button></div>
+<div class="grid g3" id="stages"></div>
+</div></section>
+
+<!-- 2. systems -->
+<section class="band sec alt" id="systems"><div class="wrap">
+<h2>업무시스템 사용법</h2>
+<p class="sub">계정은 임용 당일 신청하고, 첫주 안에 아래 기본 기능을 한 번씩 써 보세요.</p>
+<div class="grid g3">
+<div class="card"><div class="ch"><div class="ico">결</div><h3>전자결재</h3></div>
+<ol class="steps"><li>행정포털 로그인 후 전자결재 메뉴로 이동</li><li>결재함에서 받은 문서·진행 문서 확인</li><li>기안: 서식 선택 → 본문 작성 → 결재선 지정 → 상신</li><li>공람·회람 문서는 읽음 처리까지 확인</li></ol>
+<div class="todo">화면 캡처 자료 준비 중 — 정보통신 담당 확인 후 추가</div></div>
+<div class="card"><div class="ch"><div class="ico pk">포</div><h3>행정포털</h3></div>
+<ol class="steps"><li>최초 접속 시 비밀번호 변경·보안 설정</li><li>메일, 게시판(공지·인사 발령) 확인</li><li>조직도에서 부서·담당자 찾기</li><li>자주 쓰는 메뉴를 즐겨찾기에 등록</li></ol>
+<div class="todo">화면 캡처 자료 준비 중 — 정보통신 담당 확인 후 추가</div></div>
+<div class="card"><div class="ch"><div class="ico gr">근</div><h3>복무·근태 신청</h3></div>
+<ol class="steps"><li>출퇴근 기록 방법 확인 (부서 안내 따름)</li><li>연가·병가·공가·출장 신청 메뉴 위치 확인</li><li>신청 → 부서장 결재 → 승인 여부 확인</li><li>유연근무 신청은 사전 결재 필요</li></ol>
+<div class="todo">메뉴 위치·절차 화면 자료 작성 예정</div></div>
+</div>
+<p class="check">계정 발급이 늦어지면 연락처의 ‘업무시스템 계정’ 문의처로 연락하세요.</p>
+</div></section>
+
+<!-- 3. duty & pay -->
+<section class="band sec" id="duty"><div class="wrap">
+<h2>복무 · 보수 한눈에 보기</h2>
+<p class="sub">자주 찾는 내용만 요약했어요. 세부 기준은 근거 규정과 계약서를 함께 확인하세요.</p>
+<div class="grid g2">
+<div class="card"><div class="ch"><div class="ico">복</div><h3>복무·근태</h3></div>
+<div class="rows">
+<div><b>근무시간</b><span>평일 09:00–18:00, 점심시간 12:00–13:00 (시간선택제임기제는 계약한 근무시간)</span></div>
+<div><b>출퇴근</b><span>출근·퇴근 시 기록, 누락 시 부서 복무 담당에게 바로 알리기</span></div>
+<div><b>연가</b><span>재직기간에 따라 일수가 정해짐, 사전 신청·결재 후 사용</span></div>
+<div><b>병가·공가</b><span>사유에 따라 증빙서류 필요할 수 있음</span></div>
+<div><b>유연근무</b><span>시차출퇴근 등, 부서장 승인 후 사용</span></div>
+<div><b>출장</b><span>출장 전 신청·결재, 다녀온 뒤 여비 정산</span></div>
+</div>
+<p class="check">근거: 지방공무원 복무규정, 울산광역시 중구 지방공무원 복무조례 — 확인 필요</p></div>
+<div class="card"><div class="ch"><div class="ico pk">보</div><h3>보수·수당</h3></div>
+<div class="rows">
+<div><b>지급일</b><span>매월 20일 (휴일이면 그 전날)</span></div>
+<div><b>연봉</b><span>임기제는 채용 시 맺은 연봉계약에 따름, 시간선택제임기제는 근무시간에 비례</span></div>
+<div><b>수당</b><span>정액급식비, 시간외근무수당, 가족수당 등 — 대상 여부는 임기제 유형별로 다름</span></div>
+<div><b>명세서</b><span>첫 보수 지급 후 명세서에서 공제 항목까지 확인</span></div>
+<div><b>계좌</b><span>임용 당일 급여 계좌와 인적사항 제출</span></div>
+</div>
+<p class="check">근거: 지방공무원 보수규정, 지방공무원 수당 등에 관한 규정 — 확인 필요</p></div>
+</div>
+</div></section>
+
+<!-- 4. term -->
+<section class="band sec alt" id="term"><div class="wrap">
+<h2>임기제, 이렇게 흘러가요</h2>
+<p class="sub">근무기간 확인부터 퇴직까지 다섯 단계예요. 내 계약서의 날짜를 꼭 달력에 적어 두세요.</p>
+<div class="road">
+<div class="st"><h3>근무기간 확인</h3><p>임용장·계약서의 근무 시작일과 만료일을 확인해요.</p></div>
+<div class="st"><h3>성과계약</h3><p>해당자는 부서장과 연간 성과목표·지표를 정해 계약서를 작성해요.</p></div>
+<div class="st"><h3>성과평가</h3><p>성과계약 기준으로 평가하고, 결과는 연봉·연장 심사에 반영돼요.</p></div>
+<div class="st"><h3>계약 연장</h3><p>만료 전 연장 절차가 진행돼요. 연장 가능 기간은 임용 조건에 따라요.</p></div>
+<div class="st"><h3>퇴직 절차</h3><p>만료 또는 퇴직 시 업무 인계, 사무용품 반납, 퇴직 서류를 챙겨요.</p></div>
+</div>
+<div class="grid g3" style="margin-top:18px">
+<div class="card"><h3>임기제 유형</h3><ul class="dot"><li>일반임기제</li><li>시간선택제임기제 — 주당 근무시간을 정해 근무</li><li>한시임기제 — 휴직 대체 등 한시 업무</li></ul></div>
+<div class="card"><h3>꼭 확인할 날짜</h3><ul class="dot"><li>근무기간 만료일</li><li>성과계약서 작성 시기</li><li>성과평가 기간</li><li>연장 신청 마감일</li></ul><div class="todo">기관 일정 기준으로 날짜 작성 예정</div></div>
+<div class="card"><h3>근거 규정</h3><p>지방공무원 임용령(임기제공무원 관련 조항), 지방공무원 평정규칙 등</p><p class="check">단계별 세부 내용은 총무과 검수 후 확정</p></div>
+</div>
+</div></section>
+
+<!-- 5. welfare -->
+<section class="band sec" id="welfare"><div class="wrap">
+<h2>직원복지</h2>
+<p class="sub">입사 첫달 안에 한 번 살펴보면 좋아요.</p>
+<div class="grid g3">
+<div class="card"><div class="ch"><div class="ico">복</div><h3>맞춤형 복지</h3></div><p>복지포인트 배정·사용 방법, 사용 기한을 확인하세요. 임용 시기에 따라 배정액이 달라질 수 있어요.</p></div>
+<div class="card"><div class="ch"><div class="ico pk">건</div><h3>건강·상담</h3></div><p>건강검진 대상 여부와 일정, 직원 마음건강 상담 등 지원 제도를 안내해요.</p><div class="todo">세부 내용 작성 예정</div></div>
+<div class="card"><div class="ch"><div class="ico gr">쉼</div><h3>휴양·동호회</h3></div><p>공무원 휴양시설 이용, 직장 동호회 가입 방법을 안내해요.</p><div class="todo">세부 내용 작성 예정</div></div>
+</div>
+<p class="check">임기제 유형별 적용 여부는 총무과(후생복지) 확인 필요</p>
+</div></section>
+
+<!-- 6. contacts -->
+<section class="band sec alt" id="contacts"><div class="wrap">
+<h2>누구에게 물어보면 될까요?</h2>
+<p class="sub">분야별 문의처예요. 내선번호는 확인 후 채워 넣을 예정이에요.</p>
+<div class="grid g2">
+<div class="card"><table class="stack"><thead><tr><th>분야</th><th>문의처</th><th>내선</th></tr></thead><tbody>
+<tr><td>임용·계약·연장</td><td>임기제 채용 담당</td><td>확인 중</td></tr>
+<tr><td>복무·근태</td><td>총무과 복무 담당</td><td>확인 중</td></tr>
+<tr><td>보수·수당</td><td>총무과 보수 담당</td><td>확인 중</td></tr>
+<tr><td>성과계약·평가</td><td>총무과 인사 담당</td><td>확인 중</td></tr>
+<tr><td>업무시스템 계정</td><td>정보통신 담당</td><td>확인 중</td></tr>
+<tr><td>직원복지</td><td>총무과 후생복지 담당</td><td>확인 중</td></tr>
+<tr><td>부서 업무</td><td>소속 부서 서무·선배 직원</td><td>부서별</td></tr>
+</tbody></table></div>
+<div class="card"><h3>조직도</h3>
+<div class="org"><div class="n">구청장</div><div class="row"><span>부구청장</span></div><div class="row"><span>실·국</span><span>과</span><span>팀</span></div><div class="row"><span>동 행정복지센터</span></div></div>
+<div class="todo">상세 조직도는 행정포털 조직도 기준으로 작성 예정</div></div>
+</div>
+</div></section>
+
+<!-- 7. faq -->
+<section class="band sec" id="faq"><div class="wrap">
+<h2>자주 묻는 질문</h2>
+<p class="sub">Q&amp;A 게시판에서 자주 나온 질문은 여기로 옮겨 정리해요.</p>
+<div class="grid g2">
+<div>
+<details><summary>계정이 아직 안 나왔는데 어떻게 하나요?</summary><div>정보통신 담당에게 발급 진행 상황을 문의하세요. 그동안은 부서 선배와 함께 화면을 보며 익혀 두면 좋아요.</div></details>
+<details><summary>출퇴근 기록을 깜빡했어요.</summary><div>바로 부서 복무 담당에게 알리고 안내에 따라 정정 절차를 밟으세요.</div></details>
+<details><summary>첫 월급은 언제 들어오나요?</summary><div>보수 지급일은 매월 20일이에요. 임용일이 월 중간이면 일할 계산될 수 있어요. (확인 필요)</div></details>
+</div>
+<div>
+<details><summary>임기제도 연가를 쓸 수 있나요?</summary><div>네. 일수와 사용 기준은 복무규정과 근무 형태에 따라 달라요. 복무 담당에게 확인하세요.</div></details>
+<details><summary>성과계약은 모두 작성하나요?</summary><div>대상 여부는 임기제 유형과 직급에 따라 달라요. 인사 담당에게 확인하세요.</div></details>
+<details><summary>계약 연장은 언제 알 수 있나요?</summary><div>만료 전 연장 절차가 안내돼요. 만료일을 달력에 적어 두고 미리 인사 담당과 이야기해 보세요.</div></details>
+</div>
+</div>
+</div></section>
+
+<!-- 8. Q&A -->
+<section class="band sec alt" id="qa"><div class="wrap">
+<h2>Q&amp;A 게시판 <span class="chip pk">직원끼리 묻고 답해요</span></h2>
+<p class="sub">이 페이지를 공유받은 직원은 모두 볼 수 있어요. 글쓰기는 ‘보기’보다 높은 권한이 있어야 해요.</p>
+<div class="qa">
+<form class="card" id="qform" autocomplete="off">
+<h3>질문 남기기</h3>
+<label class="f" for="qcat">분류</label>
+<select id="qcat"></select>
+<label class="f" for="qtitle">제목</label>
+<input type="text" id="qtitle" maxlength="80" required placeholder="예: 연가 신청은 어디서 하나요?">
+<label class="f" for="qbody">내용</label>
+<textarea id="qbody" maxlength="2000" required placeholder="궁금한 점을 자세히 적어 주세요."></textarea>
+<label class="f" for="qname">이름 또는 별명 <span style="font-family:'Gowun Dodum';font-size:14px;color:var(--soft)">(선택)</span></label>
+<input type="text" id="qname" maxlength="20" placeholder="비워두면 ‘익명’">
+<div class="warn"><b>개인정보는 적지 마세요.</b> 주민등록번호, 연락처, 계좌번호, 건강 정보 등은 게시판에 쓰지 않아요. 이름을 비워도 작성 시각으로 작성자를 짐작할 수 있다는 점도 기억해 주세요.</div>
+<button type="submit" class="p" id="qsubmit">질문 올리기</button>
+<div class="status" id="qstatus" role="status"></div>
+</form>
+<div>
+<div class="tools">
+<input type="search" id="qsearch" placeholder="제목·내용 검색" aria-label="검색">
+<select id="fcat" aria-label="분류 필터"></select>
+<select id="fstate" aria-label="답변 상태 필터"><option value="">전체 상태</option><option value="w">답변 대기</option><option value="d">답변 완료</option></select>
+</div>
+<div class="status" id="lstatus" role="status">게시판을 불러오는 중…</div>
+<div id="qlist"></div>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap grid g2">
+<div><h3>이 매뉴얼은</h3><p>울산 중구청 신규 임기제 공무원 적응 지원용 시제품입니다. 갱신 담당: 임기제 채용 담당자 · 협업·검수: 총무과. 규정·연락처가 바뀌면 수시로 고칩니다.</p><p>안내 캐릭터 하나와 토리는 자체 창작이며 이름은 임시입니다.</p></div>
+<div><h3>확인 중인 내용</h3><ol><li>근거 규정 확인</li><li>업무시스템 화면 자료</li><li>연락처 내선번호</li><li>임기제 단계별 일정</li><li>복지 세부 내용</li><li>공개 범위·개인정보 기준</li><li>게시판 답변 담당·관리 방식</li></ol></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- checklist ---------- */
+const STAGES=[
+{id:'d1',t:'첫날',s:'임용 당일',items:[['d1a','임용장 받고 부서 배치 인사'],['d1b','공무원증·출입증 발급 신청'],['d1c','행정포털·전자결재 계정 발급 요청'],['d1d','PC 로그인과 비밀번호 변경'],['d1e','급여 계좌·인적사항 서류 제출'],['d1f','출퇴근 기록 방법 확인'],['d1g','이 매뉴얼 링크 즐겨찾기']]},
+{id:'w1',t:'첫주',s:'부서 배치 후',items:[['w1a','전자결재로 문서 열람·기안 연습'],['w1b','행정포털 메일·공지 게시판 확인'],['w1c','근무시간·유연근무 제도 확인'],['w1d','연가·병가 신청 절차 알아두기'],['w1e','부서 업무분장표 받기'],['w1f','성과계약 대상인지 확인']]},
+{id:'m1',t:'첫달',s:'적응 기간',items:[['m1a','첫 보수 명세서 확인'],['m1b','받을 수 있는 수당 항목 확인'],['m1c','복지포인트 사용 방법 확인'],['m1d','건강검진 대상·일정 확인'],['m1e','성과계약서 작성 (해당자)'],['m1f','근무기간 만료일 달력에 표시']]}];
+const CK='fsm.checklist.v1';
+let done=store.get(CK)||{};
+$('stages').innerHTML=STAGES.map(g=>`<div class="card stage"><h3>${g.t}<small>${g.s} · <span id="c-${g.id}"></span></small></h3><div class="mini"><i id="m-${g.id}"></i></div><ul class="cl">${g.items.map(([id,t])=>`<li><label><input type="checkbox" id="${id}" data-ck><span>${t}</span></label></li>`).join('')}</ul></div>`).join('');
+function paintCl(){
+ let a=0,n=0;
+ for(const g of STAGES){let k=0;for(const [id] of g.items){const on=!!done[id];$(id).checked=on;if(on)k++}a+=k;n+=g.items.length;$('c-'+g.id).textContent=k+'/'+g.items.length;$('m-'+g.id).style.width=(k/g.items.length*100)+'%'}
+ const p=Math.round(a/n*100);$('pctAll').textContent=p+'%';$('barAll').firstElementChild.style.width=p+'%';$('barAll').setAttribute('aria-valuenow',p);
+}
+$('stages').addEventListener('change',e=>{if(!e.target.matches('[data-ck]'))return;done[e.target.id]=e.target.checked;if(!e.target.checked)delete done[e.target.id];store.set(CK,done);paintCl()});
+let undoCl=null;
+$('resetCl').addEventListener('click',()=>{
+ if(undoCl){done=undoCl;undoCl=null;store.set(CK,done);paintCl();$('resetCl').textContent='처음부터 다시';return}
+ undoCl={...done};done={};store.set(CK,done);paintCl();$('resetCl').textContent='되돌리기';
+ setTimeout(()=>{if(undoCl){undoCl=null;$('resetCl').textContent='처음부터 다시'}},8000);
+});
+paintCl();
+
+/* ---------- Q&A ---------- */
+const CATS=['업무시스템','복무·근태','보수·수당','계약·평가','직원복지','기타'];
+$('qcat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+$('fcat').innerHTML='<option value="">전체 분류</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+let db=null,canWrite=true,canMod=false,Q=[],A=[],open=new Set(),loaded=0;
+const fmt=t=>{const d=new Date(t);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const mkId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ansOf=id=>A.filter(a=>a.qid===id).sort((x,y)=>(x.at||0)-(y.at||0));
+const emptySvg='<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="84" rx="34" ry="5" fill="#000" opacity=".1"/><path d="M48 40 Q44 8 52 6 Q58 8 56 40Z" fill="#fff"/><path d="M64 40 Q66 6 74 6 Q80 10 70 42Z" fill="#fff"/><path d="M51 38 Q49 16 53 12 Q55 16 54 38Z M67 38 Q69 14 72 12 Q74 18 69 38Z" fill="#ffc2d2"/><ellipse cx="60" cy="68" rx="26" ry="18" fill="#fff"/><circle cx="60" cy="50" r="18" fill="#fff"/><circle cx="53" cy="49" r="2.6" fill="#3a2a22"/><circle cx="67" cy="49" r="2.6" fill="#3a2a22"/><ellipse cx="60" cy="55" rx="2" ry="1.5" fill="#ff8fab"/></svg>';
+
+function filtered(){
+ const s=$('qsearch').value.trim().toLowerCase(),c=$('fcat').value,st=$('fstate').value;
+ return Q.filter(q=>{const n=ansOf(q.id).length;
+  if(c&&q.cat!==c)return false;if(st==='w'&&n)return false;if(st==='d'&&!n)return false;
+  if(s&&!((q.title||'')+' '+(q.body||'')).toLowerCase().includes(s))return false;return true})
+  .sort((x,y)=>(y.at||0)-(x.at||0));
+}
+function qHtml(q){
+ const as=ansOf(q.id),isOpen=open.has(q.id);
+ return `<article class="q" data-id="${esc(q.id)}"><button type="button" aria-expanded="${isOpen}" data-tg>
+ <div class="meta">${as.length?'<span class="st-d">답변 완료</span>':'<span class="st-w">답변 대기</span>'}<span class="cat">${esc(q.cat)}</span><span>${esc(q.name||'익명')} · ${fmt(q.at)}</span>${as.length?`<span>답변 ${as.length}</span>`:''}</div>
+ <div class="tt">${esc(q.title)}</div></button>
+ ${isOpen?`<div class="body"><p>${esc(q.body)}</p>
+ ${as.map(a=>`<div class="ans"><small>${esc(a.name||'익명')} · ${fmt(a.at)}</small><p>${esc(a.body)}</p>${canMod?`<button type="button" class="ghost del" data-da="${esc(a.id)}">답변 삭제</button>`:''}</div>`).join('')}
+ ${canWrite&&db?`<form class="af" data-af="${esc(q.id)}"><label class="f" for="a-${esc(q.id)}" style="margin:0">답변 달기</label><textarea id="a-${esc(q.id)}" maxlength="2000" required placeholder="개인정보는 적지 마세요."></textarea><div class="r"><input type="text" id="an-${esc(q.id)}" maxlength="20" placeholder="이름 또는 별명 (선택)" aria-label="답변자 이름 또는 별명"><button type="submit">답변 등록</button></div></form>`:''}
+ ${canMod?`<button type="button" class="ghost del" data-dq>질문 삭제</button>`:''}</div>`:''}</article>`;
+}
+function render(){
+ const list=$('qlist');
+ // keep drafts and focus
+ const drafts={};list.querySelectorAll('textarea,input').forEach(e=>{if(e.value)drafts[e.id]=e.value});
+ const fid=document.activeElement&&list.contains(document.activeElement)?document.activeElement.id:null;
+ const rows=filtered();
+ if(!db){list.innerHTML=`<div class="card empty">${emptySvg}게시판은 Claude에 로그인한 상태에서 열 수 있어요.</div>`;return}
+ if(!Q.length&&loaded){list.innerHTML=`<div class="card empty">${emptySvg}아직 질문이 없어요. 첫 질문을 남겨 주세요!</div>`;return}
+ list.innerHTML=rows.length?rows.map(qHtml).join(''):(Q.length?`<div class="card empty">${emptySvg}조건에 맞는 질문이 없어요.</div>`:'');
+ for(const [id,v] of Object.entries(drafts)){const e=$(id);if(e)e.value=v}
+ if(fid&&$(fid))$(fid).focus();
+}
+['qsearch','fcat','fstate'].forEach(id=>$(id).addEventListener('input',render));
+
+$('qlist').addEventListener('click',async e=>{
+ const art=e.target.closest('.q');if(!art)return;const id=art.dataset.id;
+ if(e.target.closest('[data-tg]')){open.has(id)?open.delete(id):open.add(id);render();return}
+ const da=e.target.closest('[data-da]');
+ try{
+  if(da){await db.doc('answers/'+da.dataset.da).delete();return}
+  if(e.target.closest('[data-dq]')){for(const a of ansOf(id))await db.doc('answers/'+a.id).delete();await db.doc('questions/'+id).delete();open.delete(id)}
+ }catch(err){$('lstatus').textContent='삭제하지 못했어요. 권한을 확인해 주세요.'}
+});
+$('qlist').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target.closest('[data-af]');if(!f||!db)return;const qid=f.dataset.af;
+ const ta=$('a-'+qid),nm=$('an-'+qid),body=ta.value.trim();if(!body)return;
+ const btn=f.querySelector('button');btn.disabled=true;
+ try{const id=mkId();await db.doc('answers/'+id).set({qid,body,name:nm.value.trim(),at:Date.now()});ta.value='';nm.value=''}
+ catch(err){$('lstatus').textContent=err&&err.code==='invalid_argument'?'답변을 쓸 권한이 없어요. (보기 권한)':'답변을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';if(err&&err.code==='invalid_argument'){canWrite=false;render()}}
+ btn.disabled=false;
+});
+$('qform').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!db){$('qstatus').textContent='게시판에 연결되지 않았어요.';return}
+ if(!canWrite){$('qstatus').textContent='질문을 쓸 권한이 없어요. (보기 권한)';return}
+ const title=$('qtitle').value.trim(),body=$('qbody').value.trim();if(!title||!body)return;
+ $('qsubmit').disabled=true;$('qstatus').textContent='올리는 중…';
+ try{const id=mkId();await db.doc('questions/'+id).set({cat:$('qcat').value,title,body,name:$('qname').value.trim(),at:Date.now()});
+  $('qtitle').value='';$('qbody').value='';$('qstatus').textContent='질문을 올렸어요. 답변이 달리면 ‘답변 완료’로 바뀌어요.';open.add(id);render()}
+ catch(err){if(err&&err.code==='invalid_argument'){canWrite=false;$('qstatus').textContent='질문을 쓸 권한이 없어요. (보기 권한)';lockForm()}else $('qstatus').textContent=err&&err.code==='quota_exceeded'?'게시판 저장 공간이 가득 찼어요. 담당자에게 알려 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}
+ $('qsubmit').disabled=false;
+});
+function lockForm(){['qcat','qtitle','qbody','qname','qsubmit'].forEach(id=>$(id).disabled=true);$('qstatus').textContent='보기 권한으로는 읽기만 할 수 있어요.'}
+
+addEventListener('claude:export',e=>e.detail.setRows('#qlist',Q.map(q=>({'분류':q.cat||'','제목':q.title||'','내용':q.body||'','작성자':q.name||'익명','작성 시각':fmt(q.at),'상태':ansOf(q.id).length?'답변 완료':'답변 대기','답변':ansOf(q.id).map(a=>(a.name||'익명')+': '+a.body).join(' / ')}))));
+
+render();
+const timer=setTimeout(()=>{if(!loaded)$('lstatus').textContent='게시판에 아직 연결되지 않았어요. 잠시 후 다시 열어 주세요.'},10000);
+(async()=>{
+ const use=window.claude&&window.claude.use;
+ if(!use){$('lstatus').textContent='이 화면에서는 게시판을 쓸 수 없어요.';lockForm();return}
+ try{db=await window.claude.use('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);$('lstatus').textContent='로그인하면 게시판을 볼 수 있어요.';lockForm();render();return}
+ try{const u=await window.claude.use('user');if(u){const w=await u.can?.('data.write');if(w===false){canWrite=false;lockForm()}canMod=!!(await u.canEdit?.())}}catch(e){}
+ let gotQ=false,gotA=false;
+ const ready=m=>{if(gotQ&&gotA&&!m.fromCache){loaded=1;clearTimeout(timer);$('lstatus').textContent=Q.length?`질문 ${Q.length}개`:''}};
+ const fail=()=>{clearTimeout(timer);$('lstatus').textContent='게시판을 불러오지 못했어요.'};
+ db.collection('questions').onSnapshot(s=>{Q=s.docs.map(d=>({...d.data(),id:d.id}));gotQ=true;ready(s.metadata);render()},fail);
+ db.collection('answers').onSnapshot(s=>{A=s.docs.map(d=>({...d.data(),id:d.id}));gotA=true;ready(s.metadata);render()},fail);
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#qcat,#qtitle,#qbody,#qname').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
